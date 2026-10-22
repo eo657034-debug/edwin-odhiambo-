@@ -1,0 +1,22 @@
+
+# Continuity
+SESSION_HANDOFF.md
+.continuity/
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+src/app/src/
+.mcp.json
+.vscode/
+.cursorrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+SESSION_HANDOFF.md
+.github/copilot-instructions.md
+rendered-homepage.html
