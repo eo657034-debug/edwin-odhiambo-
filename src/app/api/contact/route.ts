@@ -1,4 +1,7 @@
+import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
 import { siteConfig } from "@/data/portfolio";
 
@@ -13,6 +16,22 @@ type ContactPayload = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+let contactRateLimiter: Ratelimit | undefined;
+
+function getContactRateLimiter() {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return undefined;
+
+  contactRateLimiter ??= new Ratelimit({
+    redis: new Redis({ url, token }),
+    limiter: Ratelimit.slidingWindow(5, "1 h"),
+    prefix: "portfolio:contact",
+  });
+
+  return contactRateLimiter;
+}
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
@@ -70,6 +89,56 @@ export async function POST(request: Request) {
 
   if (body.website?.trim()) {
     return NextResponse.json({ success: true }, { status: 200 });
+  }
+
+  const rateLimiter = getContactRateLimiter();
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const clientIp =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim();
+
+  if (!rateLimiter || !redisToken) {
+    console.error("Contact form is unavailable: Upstash Redis is not configured.");
+    return NextResponse.json(
+      { error: "The contact form is temporarily unavailable. Please email me directly." },
+      { status: 503 },
+    );
+  }
+
+  if (!clientIp) {
+    console.error("Contact form is unavailable: no client IP address was provided by the hosting platform.");
+    return NextResponse.json(
+      { error: "The contact form is temporarily unavailable. Please email me directly." },
+      { status: 503 },
+    );
+  }
+
+  let rateLimit: Awaited<ReturnType<typeof rateLimiter.limit>>;
+  try {
+    const visitorId = createHmac("sha256", redisToken).update(clientIp).digest("hex");
+    rateLimit = await rateLimiter.limit(visitorId);
+  } catch (error) {
+    console.error("Contact form rate limit check failed:", error);
+    return NextResponse.json(
+      { error: "The contact form is temporarily unavailable. Please email me directly." },
+      { status: 503 },
+    );
+  }
+
+  if (!rateLimit.success) {
+    const retryAfter = Math.max(1, Math.ceil((rateLimit.reset - Date.now()) / 1000));
+    return NextResponse.json(
+      { error: "You’ve sent several messages recently. Please try again later." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(retryAfter),
+          "X-RateLimit-Limit": String(rateLimit.limit),
+          "X-RateLimit-Remaining": String(rateLimit.remaining),
+          "X-RateLimit-Reset": String(Math.ceil(rateLimit.reset / 1000)),
+        },
+      },
+    );
   }
 
   const apiKey = process.env.RESEND_API_KEY;

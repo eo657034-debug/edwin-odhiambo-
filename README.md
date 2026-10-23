@@ -24,6 +24,8 @@ CONTACT_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>
 
 For production, configure a sender address on a domain verified with Resend and set `CONTACT_FROM_EMAIL` to that address. Keep `.env.local` private and never commit API keys.
 
+The contact endpoint also uses Upstash Redis to limit each visitor to five submissions per hour. Create a Redis database in Upstash and add its REST URL and token to `.env.local` as `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. A GitHub connection alone does not configure these runtime credentials.
+
 ## Checks
 
 ```powershell
@@ -48,7 +50,7 @@ The Adhis Beauty Inn recording is the hero frontend showcase, and the Wangui Bea
 
    Review `git status --short` before committing. `.env` files and the nested archived copy under `src/app/src/` are ignored; do not force-add them.
 2. Import the GitHub repository into Vercel. Keep the detected Next.js framework and default build settings.
-3. Add `RESEND_API_KEY`, `CONTACT_EMAIL` and `CONTACT_FROM_EMAIL` in the Vercel project’s environment variables. Use a sender address verified with Resend for production; do not put secrets in GitHub or source files.
+3. Add `RESEND_API_KEY`, `CONTACT_EMAIL`, `CONTACT_FROM_EMAIL`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the Vercel project’s environment variables. Use a sender address verified with Resend for production, and get the Upstash values from the Redis database’s REST API credentials. Do not put secrets in GitHub or source files.
 4. Deploy and confirm the homepage loads over HTTPS.
 5. Submit a real contact message and confirm it arrives at `CONTACT_EMAIL`.
 6. Check the navigation, videos, project cards and contact form at desktop and mobile widths.
