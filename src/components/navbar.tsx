@@ -4,9 +4,10 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Work", href: "/#work" },
+  { label: "Featured video", href: "/featured" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
 ];
 
 export default function Navbar() {
@@ -23,7 +24,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <nav className="nav-wrap" aria-label="Main navigation">
-        <a className="nav-brand" href="#home" onClick={() => setMenuOpen(false)}>
+        <a className="nav-brand" href="/#home" onClick={() => setMenuOpen(false)}>
           <span className="brand-mark">e.</span>
           <span>Edwin Odhiambo</span>
         </a>
@@ -42,7 +43,7 @@ export default function Navbar() {
           ))}
           <a
             className="nav-contact"
-            href="#contact"
+            href="/#contact"
             onClick={() => setMenuOpen(false)}
           >
             Get in touch <ArrowUpRight size={15} />

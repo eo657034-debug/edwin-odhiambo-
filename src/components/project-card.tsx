@@ -1,4 +1,7 @@
 import { projects, siteConfig, type Project } from "@/data/portfolio";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 const previews: Record<Project["theme"], { label: string; title: string; items: string[] }> = {
   school: {
@@ -42,6 +45,14 @@ export default function ProjectCard({ project }: { project: Project }) {
             muted
             playsInline
             preload="metadata"
+          />
+        ) : project.image ? (
+          <Image
+            className="project-preview-image"
+            src={project.image}
+            alt={project.imageAlt ?? `${project.title} preview`}
+            fill
+            sizes="(max-width: 600px) 100vw, 50vw"
           />
         ) : (
           <div className="project-preview-window" aria-hidden="true">
@@ -87,6 +98,10 @@ export default function ProjectCard({ project }: { project: Project }) {
             <path d="M8 4H4v4" />
           </svg>
         </a>
+        <Link className="project-details-link" href={`/projects/${project.slug}`}>
+          View project details
+          <ArrowUpRight size={14} />
+        </Link>
       </div>
     </article>
   );

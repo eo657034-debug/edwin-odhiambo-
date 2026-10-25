@@ -33,7 +33,7 @@ npm run typecheck
 npm run build
 ```
 
-The Adhis Beauty Inn recording is the hero frontend showcase, and the Wangui Beauty Bar recording plays in its project card. Both videos are served from `public/videos/`, with muted inline autoplay and native controls. These source MP4s are about 130 MB combined, so consider compressing them before deploying to hosts with build or bandwidth limits.
+The homepage opens with the beauty project image. The Adhis Beauty Inn walkthrough is on `/featured`, and the Wangui Beauty Bar recording remains in its project card. Both videos are served from `public/videos/`, with muted inline autoplay, looping, and native controls. Project image assets are in `public/images/`; each project card links to a detail page under `/projects/`. These source MP4s are about 130 MB combined, so consider compressing them before deploying to hosts with build or bandwidth limits.
 
 ## Launch checklist
 

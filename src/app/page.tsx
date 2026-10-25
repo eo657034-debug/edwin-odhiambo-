@@ -1,17 +1,17 @@
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Github,
-  Linkedin,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
 } from "lucide-react";
+import Image from "next/image";
 import ContactForm from "@/components/contact-form";
 import Navbar from "@/components/navbar";
 import ProjectCard from "@/components/project-card";
-import { featuredVideo, projects, siteConfig, skills } from "@/data/portfolio";
+import SiteFooter from "@/components/site-footer";
+import { projects, siteConfig, skills } from "@/data/portfolio";
 
 export default function Home() {
   const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}`;
@@ -24,7 +24,19 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <section className="hero section-pad" id="home">
           <div className="section-wrap">
-            <div className="hero-inner">
+            <div className="hero-inner hero-photo-layout">
+              <figure className="hero-mockup hero-photo">
+                <Image
+                  className="hero-project-image"
+                  src="/images/lovely-visit-starts-here.jpeg"
+                  width={800}
+                  height={1340}
+                  sizes="(max-width: 900px) 100vw, 480px"
+                  priority
+                  alt="Beauty brand website displayed across desktop and mobile screens; Shari Designs credit remains visible."
+                />
+                <figcaption>Featured beauty and booking experience</figcaption>
+              </figure>
               <div>
                 <p className="hero-eyebrow">
                   Web developer &amp; product builder · Kenya
@@ -42,8 +54,8 @@ export default function Home() {
                   <a className="button button-dark" href="#work">
                     Explore my work <ArrowDownRight size={17} />
                   </a>
-                  <a className="button button-outline" href="#contact">
-                    Let&apos;s talk
+                  <a className="button button-outline" href="/featured">
+                    Next: featured video <ArrowUpRight size={17} />
                   </a>
                 </div>
                 <div className="hero-footnote">
@@ -52,37 +64,6 @@ export default function Home() {
                   <span>Building for the real world</span>
                 </div>
               </div>
-              <figure className="hero-mockup hero-video">
-                <div className="showcase-heading">
-                  <div>
-                    <span className="showcase-kicker">Featured project · 01</span>
-                    <h2>{featuredVideo.project}</h2>
-                  </div>
-                  <span className="showcase-type">Frontend walkthrough</span>
-                </div>
-                <div className="showcase-frame">
-                  <div className="showcase-topbar" aria-hidden="true">
-                    <span className="showcase-window-dots"><i /><i /><i /></span>
-                    <span>PROJECT PREVIEW</span>
-                    <span className="showcase-topbar-index">EO / 01</span>
-                  </div>
-                  <video
-                    className="showcase-video"
-                    src={featuredVideo.src}
-                    aria-label={`${featuredVideo.project} website walkthrough`}
-                    autoPlay
-                    controls
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
-                <figcaption>
-                  <span>A closer look at the website I built for {featuredVideo.project}.</span>
-                  <span className="showcase-audio-note">Preview starts muted</span>
-                </figcaption>
-              </figure>
             </div>
           </div>
         </section>
@@ -234,7 +215,7 @@ export default function Home() {
                   </div>
                 </aside>
               </div>
-              <div className="contact-form-wrap">
+              <div className="contact-form-panel">
                 <ContactForm />
               </div>
             </div>
@@ -242,17 +223,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="section-wrap footer-inner">
-          <a className="footer-brand" href="#home"><span className="brand-mark">e.</span> Edwin Odhiambo</a>
-          <p className="footer-copy">Independent by choice. Intentional by design.</p>
-          <div className="footer-socials">
-            <a href={siteConfig.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
-            <a href={siteConfig.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
-            <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={17} /></a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

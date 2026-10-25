@@ -24,6 +24,9 @@ export type Project = {
   tech: string[];
   status: "Live" | "Concept";
   theme: "school" | "beauty" | "matatu" | "business";
+  slug: string;
+  image?: string;
+  imageAlt?: string;
   video?: string;
 };
 
@@ -38,6 +41,9 @@ export const projects: Project[] = [
     tech: ["Next.js", "Node.js", "PostgreSQL"],
     status: "Live",
     theme: "school",
+    slug: "school-management",
+    image: "/images/school-management-system.jpeg",
+    imageAlt: "School management dashboard with student records and school operations.",
   },
   {
     id: "wangui-beauty",
@@ -49,6 +55,9 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     status: "Live",
     theme: "beauty",
+    slug: "salon-booking",
+    image: "/images/lovely-visit-starts-here.jpeg",
+    imageAlt: "Beauty brand website design displayed across desktop and mobile screens; Shari Designs credit is retained in the image.",
     video: "/videos/wangui-beauty-bar.mp4",
   },
   {
@@ -61,6 +70,9 @@ export const projects: Project[] = [
     tech: ["React", "Node.js", "PostgreSQL", "Leaflet"],
     status: "Concept",
     theme: "matatu",
+    slug: "matatu-monitoring",
+    image: "/images/matatu-os.jpeg",
+    imageAlt: "Fleet monitoring dashboard with vehicle tracking and route data.",
   },
   {
     id: "business-handler",
@@ -72,6 +84,9 @@ export const projects: Project[] = [
     tech: ["Next.js", "Node.js", "PostgreSQL", "Prisma"],
     status: "Concept",
     theme: "business",
+    slug: "business-handler",
+    image: "/images/business-handler.jpeg",
+    imageAlt: "Business dashboard showing bookings, customer activity, and staff performance.",
   },
   {
     id: "adhis-beauty-inn",
@@ -83,6 +98,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     status: "Live",
     theme: "beauty",
+    slug: "adhis-beauty-inn",
   },
 ];
 
