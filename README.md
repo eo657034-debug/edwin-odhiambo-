@@ -1,6 +1,6 @@
 # Edwin Odhiambo — Portfolio
 
-A responsive portfolio built with Next.js App Router, React, TypeScript and CSS. The contact form sends email through Resend.
+A responsive portfolio built with Next.js App Router, React, TypeScript and CSS. Visitors can send a direct WhatsApp message from the contact section; the existing email API remains available.
 
 ## Run locally
 

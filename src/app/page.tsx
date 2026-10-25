@@ -7,10 +7,10 @@ import {
   Phone,
 } from "lucide-react";
 import Image from "next/image";
-import ContactForm from "@/components/contact-form";
 import Navbar from "@/components/navbar";
 import ProjectCard from "@/components/project-card";
 import SiteFooter from "@/components/site-footer";
+import WhatsAppContact from "@/components/whatsapp-contact";
 import { projects, siteConfig, skills } from "@/data/portfolio";
 
 export default function Home() {
@@ -216,7 +216,7 @@ export default function Home() {
                 </aside>
               </div>
               <div className="contact-form-panel">
-                <ContactForm />
+                <WhatsAppContact />
               </div>
             </div>
           </div>
