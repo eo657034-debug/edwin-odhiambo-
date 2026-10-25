@@ -71,7 +71,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               />
             </div>
           )}
-          {videoSrc && <FeaturedVideoShowcase project={project.title} src={videoSrc} />}
+          {videoSrc && (
+            <FeaturedVideoShowcase
+              project={project.title}
+              src={videoSrc}
+              projectNumber={project.number}
+              label={project.video ? "Project video" : "Featured project"}
+            />
+          )}
 
           <div className="project-detail-tech" aria-label="Technologies used">
             {project.tech.map((technology) => <span key={technology}>{technology}</span>)}

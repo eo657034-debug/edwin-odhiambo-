@@ -3,15 +3,19 @@ import { featuredVideo } from "@/data/portfolio";
 export default function FeaturedVideoShowcase({
   project = featuredVideo.project,
   src = featuredVideo.src,
+  projectNumber = "01",
+  label = "Featured project",
 }: {
   project?: string;
   src?: string;
+  projectNumber?: string;
+  label?: string;
 }) {
   return (
     <figure className="hero-mockup hero-video">
       <div className="showcase-heading">
         <div>
-          <span className="showcase-kicker">Featured project · 01</span>
+          <span className="showcase-kicker">{label} · {projectNumber}</span>
           <h2>{project}</h2>
         </div>
         <span className="showcase-type">Frontend walkthrough</span>
@@ -20,7 +24,7 @@ export default function FeaturedVideoShowcase({
         <div className="showcase-topbar" aria-hidden="true">
           <span className="showcase-window-dots"><i /><i /><i /></span>
           <span>PROJECT PREVIEW</span>
-          <span className="showcase-topbar-index">EO / 01</span>
+          <span className="showcase-topbar-index">EO / {projectNumber}</span>
         </div>
         <video
           className="showcase-video"
