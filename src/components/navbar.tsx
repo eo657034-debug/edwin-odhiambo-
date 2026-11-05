@@ -1,65 +1,121 @@
 "use client";
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { siteConfig } from "@/data/portfolio";
 
 const links = [
-  { label: "Work", href: "/#work" },
-  { label: "Featured video", href: "/featured" },
-  { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
+  { label: "Work", href: "/#work", index: "01" },
+  { label: "Studio", href: "/#studio", index: "02" },
+  { label: "Film", href: "/featured", index: "03" },
+  { label: "Capabilities", href: "/#capabilities", index: "04" },
+  { label: "Contact", href: "/#contact", index: "05" },
 ];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <header className="site-header">
-      <nav className="nav-wrap" aria-label="Main navigation">
-        <a className="nav-brand" href="/#home" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">e.</span>
-          <span>Edwin Odhiambo</span>
-        </a>
-        <div
-          className={`nav-links${menuOpen ? " nav-links-open" : ""}`}
-          id="primary-navigation"
-        >
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            className="nav-contact"
-            href="/#contact"
-            onClick={() => setMenuOpen(false)}
+    <>
+      <header
+        className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
+      >
+        <div className="shell nav">
+          <Link className="brand" href="/#home" onClick={() => setOpen(false)}>
+            <span className="brand-mark">e.</span>
+            <span className="brand-name">
+              Edwin Odhiambo
+              <small>Design engineer · Nairobi</small>
+            </span>
+          </Link>
+
+          <nav className="nav-links" aria-label="Primary">
+            {links.slice(0, 4).map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+            <Link className="nav-cta" href="/#contact">
+              Start a project <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </nav>
+
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
           >
-            Get in touch <ArrowUpRight size={15} />
-          </a>
+            {open ? (
+              <X size={24} aria-hidden="true" />
+            ) : (
+              <Menu size={24} aria-hidden="true" />
+            )}
+          </button>
         </div>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </nav>
-    </header>
+      </header>
+
+      <div
+        className={`mobile-nav${open ? " is-open" : ""}`}
+        id="mobile-navigation"
+        aria-hidden={!open}
+      >
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
+          >
+            <span>{link.index}</span>
+            {link.label}
+          </Link>
+        ))}
+        <div className="mobile-nav-foot">
+          <a
+            href={`mailto:${siteConfig.email}`}
+            tabIndex={open ? 0 : -1}
+            style={{ border: 0, fontFamily: "inherit", fontSize: "0.72rem" }}
+          >
+            {siteConfig.email}
+          </a>
+          <span>Nairobi, Kenya · {siteConfig.availability}</span>
+        </div>
+      </div>
+    </>
   );
 }

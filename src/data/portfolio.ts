@@ -1,9 +1,12 @@
 export const siteConfig = {
   name: "Edwin Odhiambo",
+  role: "Product designer & developer",
   email: "eo657034@gmail.com",
   phone: "+254748387963",
+  phoneDisplay: "+254 748 387 963",
   whatsapp: "254748461162",
-  location: "Kenya",
+  location: "Nairobi, Kenya",
+  availability: "Available for select projects",
   socials: {
     github: "https://github.com/edwin-odhiambo",
     linkedin: "https://linkedin.com/in/edwin-odhiambo",
@@ -12,103 +15,451 @@ export const siteConfig = {
 
 export const featuredVideo = {
   project: "Adhis Beauty Inn",
-  src: "/videos/adhis-beauty-inn.mp4",
+  src: "/videos/adhis-beauty-inn-portrait.mp4",
+  poster: "/images/posters/adhis-beauty-inn-portrait.jpg",
+};
+
+export type ProjectStatus = "Live" | "Concept";
+export type ProjectTheme =
+  | "flevies"
+  | "school"
+  | "beauty"
+  | "matatu"
+  | "business"
+  | "adhis";
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  wide?: boolean;
+  width?: number;
+  height?: number;
+};
+
+export type ProjectMetric = {
+  value: string;
+  label: string;
+};
+
+export type ProjectHighlight = {
+  title: string;
+  text: string;
 };
 
 export type Project = {
   id: string;
   number: string;
-  title: string;
-  category: string;
-  description: string;
-  tech: string[];
-  status: "Live" | "Concept";
-  theme: "school" | "beauty" | "matatu" | "business";
   slug: string;
+  title: string;
+  indexTitle: string;
+  category: string;
+  discipline: string;
+  status: ProjectStatus;
+  summary: string;
+  description: string;
+  brief?: string;
+  approach?: string;
+  role: string;
+  services: string[];
+  tech: string[];
+  theme: ProjectTheme;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  images?: ProjectImage[];
   video?: string;
+  poster?: string;
+  videoPortrait?: boolean;
+  videoAspect?: string;
+  liveUrl?: string;
+  featured?: boolean;
+  metrics?: ProjectMetric[];
+  highlights?: ProjectHighlight[];
 };
 
 export const projects: Project[] = [
   {
-    id: "school-system",
+    id: "flevies-beauty",
     number: "01",
-    title: "School Management System",
-    category: "Education · Operations",
-    description:
-      "One workspace for school teams to manage student records, attendance, fee tracking and role-based portals.",
-    tech: ["Next.js", "Node.js", "PostgreSQL"],
+    slug: "flevies-beauty",
+    title: "Flevie's Beauty",
+    indexTitle: "Flevie's Beauty",
+    category: "Beauty · Booking platform",
+    discipline: "Product & platform",
     status: "Live",
-    theme: "school",
+    summary:
+      "A complete appointment platform for a Nairobi hair, wig and lash atelier — catalogue, server-validated availability, owner console and WhatsApp handoff.",
+    description:
+      "Flevie's Beauty needed more than a beautiful landing page. The studio needed a catalogue that stays current, a booking flow that respects the diary, and an owner console that does not require a developer to update. I designed and built the full platform: a media-rich public site, a unified appointment flow, a PostgreSQL ledger and a password-protected staff console.",
+    brief:
+      "Hair, wigs and lashes under one roof — but every enquiry still moved through DMs and screenshots. The studio wanted one considered destination that could take a request, hold it against real availability, and hand the conversation to WhatsApp only when it mattered.",
+    approach:
+      "I started with the constraint that made the product trustworthy: the browser never decides what is available. Availability, buffers and booking rules live on the server, in PostgreSQL, and are exposed through a small set of use cases. The interface stays quiet so the work — the hair, the finish, the atmosphere — leads.",
+    role: "Design, engineering, database & deployment",
+    services: ["Product design", "Design engineering", "Full-stack build", "Owner console"],
+    tech: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Zod"],
+    theme: "flevies",
+    image: "/images/flevies/flevies-live-desktop.png",
+    imageAlt:
+      "Flevie's Beauty homepage with an editorial headline and an arch-cropped portrait of a client.",
+    imageWidth: 1440,
+    imageHeight: 1000,
+    images: [
+      {
+        src: "/images/flevies/flevies-live-services.png",
+        alt: "Flevie's Beauty services page listing hair, wig and lash services with durations.",
+        caption: "The catalogue — disciplines, durations and quote-on-consultation pricing.",
+        wide: true,
+        width: 1440,
+        height: 1400,
+      },
+      {
+        src: "/images/flevies/flevies-live-booking.png",
+        alt: "Flevie's Beauty three-step appointment request page with service and date fields.",
+        caption: "One request flow: service, preferred time, then the studio confirms on WhatsApp.",
+        width: 1440,
+        height: 1200,
+      },
+      {
+        src: "/images/flevies/flevies-live-gallery.png",
+        alt: "Flevie's Beauty gallery of stills and films filtered by discipline.",
+        caption: "The portfolio — stills and film, filtered by discipline.",
+        width: 1440,
+        height: 1500,
+      },
+      {
+        src: "/images/flevies/blonde-curl-portrait.jpg",
+        alt: "Portrait of a client wearing a soft blonde curly wig styled by Flevie's Beauty.",
+        caption: "Owner-supplied brand photography, carried through the platform.",
+        width: 899,
+        height: 1599,
+      },
+      {
+        src: "/images/flevies/boho-braid-crown.jpg",
+        alt: "Detail of a boho braid crown finished at the Flevie's Beauty studio.",
+        caption: "The detail is the product.",
+        width: 960,
+        height: 1280,
+      },
+    ],
+    liveUrl: "https://flevies-beauty.onrender.com",
+    featured: true,
+    metrics: [
+      { value: "13", label: "Services in the live catalogue" },
+      { value: "03", label: "Disciplines, one destination" },
+      { value: "01", label: "Unified request flow" },
+    ],
+    highlights: [
+      {
+        title: "Availability that can be trusted",
+        text: "Server-side rules check the diary, service duration and buffer time before a request is saved. The interface can only ask; PostgreSQL answers.",
+      },
+      {
+        title: "A quiet, editorial front end",
+        text: "Cormorant Garamond and Jost, a warm bone palette and owner-supplied photography. The design gives the work room instead of competing with it.",
+      },
+      {
+        title: "An owner console, not a developer ticket",
+        text: "A password-protected console for the catalogue, settings, blocked dates and appointment requests — signed sessions, Zod validation and no direct database access from the browser.",
+      },
+    ],
+  },
+  {
+    id: "school-system",
+    number: "02",
     slug: "school-management",
+    title: "School Management System",
+    indexTitle: "School Management",
+    category: "Education · Operations",
+    discipline: "Product & platform",
+    status: "Live",
+    summary:
+      "One workspace for school teams to manage student records, attendance, fee tracking and role-based portals.",
+    description:
+      "A school operations platform that brings student records, attendance and fee tracking into one calm workspace. Different roles see different things, so the daily work stays clear instead of drowning in tables.",
+    brief:
+      "School teams were moving between spreadsheets, paper registers and messages to answer one question: what is happening with this student today?",
+    approach:
+      "I mapped the daily jobs first — enrolment, attendance, fees, communication — then designed a workspace around those jobs. Role-based portals keep sensitive information with the people responsible for it.",
+    role: "Design & engineering",
+    services: ["Product design", "Interface design", "Full-stack build"],
+    tech: ["Next.js", "Node.js", "PostgreSQL"],
+    theme: "school",
     image: "/images/school-management-system.jpeg",
-    imageAlt: "School management dashboard with student records and school operations.",
+    imageAlt:
+      "School management dashboard with student records and school operations.",
+    imageWidth: 800,
+    imageHeight: 1340,
+    highlights: [
+      {
+        title: "One source of truth",
+        text: "Student records, attendance and fee status live together, so the team stops reconciling versions of the same answer.",
+      },
+      {
+        title: "Role-aware by default",
+        text: "Staff, administrators and finance see the parts of the system they actually need to act on.",
+      },
+      {
+        title: "Built for a school day",
+        text: "Clear hierarchy, quick scanning and no unnecessary ceremony in the flows used every morning.",
+      },
+    ],
   },
   {
     id: "wangui-beauty",
-    number: "02",
-    title: "Wangui Beauty Bar",
-    category: "Beauty · Customer experience",
-    description:
-      "A salon website for exploring services, requesting appointments and reaching the team on WhatsApp.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    status: "Live",
-    theme: "beauty",
+    number: "03",
     slug: "salon-booking",
-    image: "/images/lovely-visit-starts-here.jpeg",
-    imageAlt: "Beauty brand website design displayed across desktop and mobile screens; Shari Designs credit is retained in the image.",
-    video: "/videos/wangui-beauty-bar.mp4",
+    title: "Wangui Beauty Bar",
+    indexTitle: "Wangui Beauty Bar",
+    category: "Beauty · Customer experience",
+    discipline: "Website & brand",
+    status: "Live",
+    summary:
+      "A salon website for exploring services, requesting appointments and reaching the team on WhatsApp.",
+    description:
+      "A warm, editorial website for a beauty brand — services, atmosphere and a short path to a real conversation. Built to feel like the salon rather than a generic booking template.",
+    brief:
+      "The salon needed a digital front door that carried the same care as the room: calm, warm and personal.",
+    approach:
+      "Photography leads. The interface stays out of the way, and every service ends in a direct WhatsApp conversation instead of an unmonitored form.",
+    role: "Design & engineering",
+    services: ["Art direction", "Website design", "Front-end build"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    theme: "beauty",
+    image: "/images/wangui/wangui-site-hero.jpg",
+    imageAlt:
+      "Wangui Beauty Bar homepage with the headline 'Wear it like it was made for you' over a portrait of a braided client.",
+    imageWidth: 616,
+    imageHeight: 960,
+    video: "/videos/wangui-beauty-bar-portrait.mp4",
+    poster: "/images/posters/wangui-beauty-bar-portrait.jpg",
+    videoPortrait: true,
+    videoAspect: "616 / 960",
+    highlights: [
+      {
+        title: "Atmosphere first",
+        text: "Owner-supplied imagery and a restrained layout set the tone before a single service is listed.",
+      },
+      {
+        title: "A short path to a person",
+        text: "Discovery, services and contact sit close together, ending in WhatsApp rather than a dead-end form.",
+      },
+      {
+        title: "Small-site discipline",
+        text: "A tight page set, fast images and no feature the team would not maintain.",
+      },
+    ],
   },
   {
     id: "matatu-os",
-    number: "03",
-    title: "Matatu OS",
-    category: "Mobility · Concept",
-    description:
-      "A product concept that brings vehicle location, SACCO operations and fleet insights into one practical view.",
-    tech: ["React", "Node.js", "PostgreSQL", "Leaflet"],
-    status: "Concept",
-    theme: "matatu",
+    number: "04",
     slug: "matatu-monitoring",
+    title: "Matatu OS",
+    indexTitle: "Matatu OS",
+    category: "Mobility · Product concept",
+    discipline: "Product concept",
+    status: "Concept",
+    summary:
+      "A product concept that brings vehicle location, SACCO operations and fleet insights into one practical view.",
+    description:
+      "A concept for Kenyan matatu operators: vehicle location, SACCO operations and fleet insight in one practical view. Designed around the people on the ground rather than a dashboard demo.",
+    brief:
+      "Operators juggle routes, crews and vehicles across channels that were never designed to work together.",
+    approach:
+      "The concept separates what a driver needs in motion from what an operator needs across a fleet, then shares one operational picture between them.",
+    role: "Concept, product design & prototype",
+    services: ["Product strategy", "UX design", "Interface design"],
+    tech: ["React", "Node.js", "PostgreSQL", "Leaflet"],
+    theme: "matatu",
     image: "/images/matatu-os.jpeg",
-    imageAlt: "Fleet monitoring dashboard with vehicle tracking and route data.",
+    imageAlt:
+      "Fleet monitoring dashboard with vehicle tracking and route data.",
+    imageWidth: 800,
+    imageHeight: 1340,
+    highlights: [
+      {
+        title: "Every route, in view",
+        text: "Live vehicle location and route context, designed for a glance rather than a spreadsheet.",
+      },
+      {
+        title: "SACCO operations",
+        text: "One shared picture for the office and the road, with the permissions each side needs.",
+      },
+      {
+        title: "Insight without noise",
+        text: "Trip and fleet signals surfaced only when they change a decision.",
+      },
+    ],
   },
   {
     id: "business-handler",
-    number: "04",
-    title: "Business Handler",
-    category: "Business · SaaS concept",
-    description:
-      "A multi-tenant SaaS concept for reviewing performance, managing staff and coordinating day-to-day business operations.",
-    tech: ["Next.js", "Node.js", "PostgreSQL", "Prisma"],
-    status: "Concept",
-    theme: "business",
+    number: "05",
     slug: "business-handler",
+    title: "Business Handler",
+    indexTitle: "Business Handler",
+    category: "Business · SaaS concept",
+    discipline: "Product concept",
+    status: "Concept",
+    summary:
+      "A multi-tenant SaaS concept for reviewing performance, managing staff and coordinating day-to-day business operations.",
+    description:
+      "A multi-tenant SaaS concept for small businesses: performance, staff and daily operations in one place. The design work focused on making the first screen useful on a busy morning.",
+    brief:
+      "Small teams need operational clarity without the setup cost of an enterprise suite.",
+    approach:
+      "I designed around the daily review: what changed, what needs attention and who owns it. Everything else lives one level deeper.",
+    role: "Concept, product design & interface system",
+    services: ["Product strategy", "UX design", "Design system"],
+    tech: ["Next.js", "Node.js", "PostgreSQL", "Prisma"],
+    theme: "business",
     image: "/images/business-handler.jpeg",
-    imageAlt: "Business dashboard showing bookings, customer activity, and staff performance.",
+    imageAlt:
+      "Business dashboard showing bookings, customer activity, and staff performance.",
+    imageWidth: 800,
+    imageHeight: 1340,
+    highlights: [
+      {
+        title: "The whole business, together",
+        text: "Bookings, customers and staff performance share one operational home.",
+      },
+      {
+        title: "Tenant-aware by design",
+        text: "The multi-tenant model is visible in the information architecture, not bolted on later.",
+      },
+      {
+        title: "Reports people read",
+        text: "A small set of recurring questions answered clearly, instead of a wall of charts.",
+      },
+    ],
   },
   {
     id: "adhis-beauty-inn",
-    number: "05",
-    title: "Adhis Beauty Inn",
-    category: "Beauty · Brand experience",
-    description:
-      "A refined beauty brand landing experience built to showcase services, visuals and customer trust in a polished digital format.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    status: "Live",
-    theme: "beauty",
+    number: "06",
     slug: "adhis-beauty-inn",
+    title: "Adhis Beauty Inn",
+    indexTitle: "Adhis Beauty Inn",
+    category: "Beauty · Brand & booking",
+    discipline: "Website & film",
+    status: "Live",
+    summary:
+      "A brand-led salon experience — editorial imagery, clear service discovery and a real appointment journey, from first visit to deposit.",
+    description:
+      "A brand-led site for Adhis Beauty Inn. Large imagery and deliberate pacing carry the atmosphere; the appointment flow then turns interest into a real booking. The walkthrough film shows the finished experience in motion.",
+    brief:
+      "The brand had strong work and weak digital presence: beautiful images scattered across social channels with nowhere to send a serious client.",
+    approach:
+      "A confident page set with deliberate pacing: large imagery, short copy and a clear route to an appointment. The finished site was recorded end to end as a walkthrough the owner can show to clients.",
+    role: "Design & engineering",
+    services: ["Brand-led web design", "Appointment flow", "Front-end build"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    theme: "adhis",
+    image: "/images/posters/adhis-beauty-inn-portrait.jpg",
+    imageAlt:
+      "Adhis Beauty Inn homepage with the headline 'Made to feel like you' over a portrait of a braided client.",
+    imageWidth: 352,
+    imageHeight: 650,
+    video: "/videos/adhis-beauty-inn-portrait.mp4",
+    poster: "/images/posters/adhis-beauty-inn-portrait.jpg",
+    videoPortrait: true,
+    videoAspect: "352 / 650",
+    highlights: [
+      {
+        title: "A polished first impression",
+        text: "Large imagery, considered type and generous pacing make the brand feel established from the first screen.",
+      },
+      {
+        title: "Services without friction",
+        text: "The offer is easy to scan and the path to a conversation stays visible.",
+      },
+      {
+        title: "A walkthrough the owner can use",
+        text: "The finished site was recorded end to end, giving the team a simple way to show the experience to clients.",
+      },
+    ],
   },
 ];
 
-export const skills = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "PostgreSQL",
-  "Prisma",
-  "Tailwind CSS",
-  "Docker",
+export const featuredProject = projects.find((project) => project.featured)!;
+
+export const skillGroups = [
+  {
+    label: "Craft",
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    label: "Systems",
+    items: ["Node.js", "PostgreSQL", "Prisma", "Zod"],
+  },
+  {
+    label: "Delivery",
+    items: ["Docker", "Vitest", "CI checks", "Observability"],
+  },
+];
+
+export const skills = skillGroups.flatMap((group) => group.items);
+
+export const capabilities = [
+  {
+    number: "01",
+    title: "Design engineering",
+    description:
+      "Interfaces designed and built by the same hand. No handoff gap, no fidelity lost between the mockup and the browser.",
+    items: ["Art direction", "Interaction design", "Design systems"],
+  },
+  {
+    number: "02",
+    title: "Product thinking",
+    description:
+      "The hard part is deciding what not to build. I map the real workflow, find the load-bearing edge cases and scope toward them.",
+    items: ["Discovery", "Flow design", "Scoping"],
+  },
+  {
+    number: "03",
+    title: "Systems & data",
+    description:
+      "Server-side rules, relational models and validation that keep the product honest once real people start using it.",
+    items: ["PostgreSQL", "API design", "Auth & permissions"],
+  },
+  {
+    number: "04",
+    title: "Performance & care",
+    description:
+      "Fast pages, accessible defaults and measured delivery. The details that decide whether a product feels expensive.",
+    items: ["Core Web Vitals", "Accessibility", "Deployment"],
+  },
+];
+
+export const processSteps = [
+  {
+    number: "01",
+    title: "Listen & define",
+    text: "Understand the people, the workflow and the constraint. Write the problem down before choosing a framework.",
+  },
+  {
+    number: "02",
+    title: "Design the system",
+    text: "Information architecture, flows and interface together. Decisions are made in the browser where they can be tested.",
+  },
+  {
+    number: "03",
+    title: "Build in the open",
+    text: "Small, reviewable increments. Typed end to end, validated at the server and checked against the real brief.",
+  },
+  {
+    number: "04",
+    title: "Ship & refine",
+    text: "Deploy, measure, watch the edge cases and keep the product honest after launch.",
+  },
+];
+
+export const marqueeItems = [
+  "Product design",
+  "Design engineering",
+  "Booking platforms",
+  "Internal systems",
+  "Brand experiences",
+  "Performance",
+  "Nairobi · Worldwide",
 ];

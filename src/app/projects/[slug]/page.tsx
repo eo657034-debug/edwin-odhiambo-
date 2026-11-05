@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import FeaturedVideoShowcase from "@/components/featured-video-showcase";
-import Navbar from "@/components/navbar";
-import SiteFooter from "@/components/site-footer";
-import { featuredVideo, projects, siteConfig } from "@/data/portfolio";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import VideoFrame from "@/components/video-frame";
+import { projects, siteConfig } from "@/data/portfolio";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,15 +18,17 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
 
   if (!project) return {};
 
   return {
-    title: `${project.title} | Edwin Odhiambo`,
-    description: project.description,
+    title: project.title,
+    description: project.summary,
   };
 }
 
@@ -37,67 +38,287 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (!project) notFound();
 
-  const mailSubject = encodeURIComponent(`I'd like to know more about ${project.title}`);
-  const videoSrc =
-    project.video ??
-    (project.title === featuredVideo.project ? featuredVideo.src : undefined);
+  const index = projects.findIndex((item) => item.id === project.id);
+  const nextProject = projects[(index + 1) % projects.length];
+  const wideMedia = Boolean(project.images?.length);
+  const imageWidth = project.imageWidth ?? 1440;
+  const imageHeight = project.imageHeight ?? 1000;
+
+  const sectionNames = [
+    project.brief ? "The brief" : null,
+    project.approach ? "The approach" : null,
+    project.highlights?.length ? "The details" : null,
+    project.images?.length ? "The build" : null,
+    project.video ? "In motion" : null,
+    "The stack",
+  ].filter((name): name is string => Boolean(name));
+
+  const sectionLabel = (name: string) =>
+    `${String(sectionNames.indexOf(name) + 1).padStart(2, "0")} — ${name}`;
+
+  const primaryAction = project.liveUrl
+    ? { href: project.liveUrl, label: "Visit live site", external: true }
+    : project.status === "Concept"
+      ? { href: "/#contact", label: "Discuss the concept", external: false }
+      : project.video
+        ? { href: "#video", label: "Watch the walkthrough", external: false }
+        : null;
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar />
-      <main id="main-content" className="section-pad" tabIndex={-1}>
-        <article className="section-wrap project-detail">
-          <header className="project-detail-header">
-            <p className="hero-eyebrow">{project.category}</p>
-            <h1 className="project-detail-title">{project.title}</h1>
-            <p className="project-detail-description">{project.description}</p>
-            <div className="project-detail-meta">
-              <span className={`status-tag${project.status === "Concept" ? " status-concept" : ""}`}>
-                {project.status}
+      <article>
+        <header className="case-hero">
+          <div className="shell">
+            <div className="case-top">
+              <Link className="case-back" href="/#work">
+                <ArrowLeft size={14} aria-hidden="true" /> Index
+              </Link>
+              <span className="status-pill">
+                {project.status} · {project.number}
               </span>
-              <span className="project-number">Project {project.number}</span>
             </div>
-          </header>
 
-          {project.image && (
-            <div className="project-detail-image">
-              <Image
-                src={project.image}
-                alt={project.imageAlt ?? `${project.title} project preview`}
-                fill
-                sizes="(max-width: 900px) 100vw, 900px"
-                priority
-              />
+            <div className="case-hero-grid">
+              <div>
+                <p className="case-category">
+                  <i />
+                  {project.category}
+                </p>
+                <h1 className="case-title">{project.title}</h1>
+                <p className="case-summary">{project.summary}</p>
+              </div>
+
+              <div className="case-aside">
+                {primaryAction ? (
+                  <a
+                    className="btn btn--ember case-live-btn"
+                    href={primaryAction.href}
+                    {...(primaryAction.external
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                  >
+                    {primaryAction.label}
+                    <span className="btn__arrow">
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
+                  </a>
+                ) : null}
+                <Link className="btn btn--on-ink" href="/#contact">
+                  Start a similar project
+                </Link>
+              </div>
             </div>
-          )}
-          {videoSrc && (
-            <FeaturedVideoShowcase
-              project={project.title}
-              src={videoSrc}
-              projectNumber={project.number}
-              label={project.video ? "Project video" : "Featured project"}
-            />
-          )}
 
-          <div className="project-detail-tech" aria-label="Technologies used">
-            {project.tech.map((technology) => <span key={technology}>{technology}</span>)}
+            <div className="case-meta">
+              <div>
+                <span>Role</span>
+                <p>{project.role}</p>
+              </div>
+              <div>
+                <span>Disciplines</span>
+                <p>{project.services.join(" · ")}</p>
+              </div>
+              <div>
+                <span>Stack</span>
+                <p>{project.tech.join(", ")}</p>
+              </div>
+              <div>
+                <span>Status</span>
+                <p>
+                  {project.liveUrl
+                    ? "Live · in production"
+                    : project.status === "Concept"
+                      ? "Concept · product study"
+                      : `${project.status} · client project`}
+                </p>
+              </div>
+            </div>
           </div>
+        </header>
 
-          <div className="project-detail-actions">
-            <a
-              className="button button-dark"
-              href={`mailto:${siteConfig.email}?subject=${mailSubject}`}
-            >
-              Ask about this project
-            </a>
-            <Link className="button button-outline" href="/#work">
-              Back to all projects
-            </Link>
+        {project.image ? (
+          <section className="case-media" aria-label="Project preview">
+            <div className="shell">
+              <figure
+                className={`case-media-frame${wideMedia ? "" : " case-media-frame--portrait"}`}
+                data-reveal
+              >
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt ?? `${project.title} interface`}
+                  width={imageWidth}
+                  height={imageHeight}
+                  priority
+                  sizes={
+                    wideMedia
+                      ? "(max-width: 900px) 100vw, 1100px"
+                      : "(max-width: 900px) 100vw, 620px"
+                  }
+                />
+                <figcaption>
+                  <span>
+                    {project.title} · {project.category}
+                  </span>
+                  <span>{project.status}</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        ) : null}
+
+        <div className="case-article">
+          <div className="shell">
+            {project.brief ? (
+              <section className="case-section" data-reveal>
+                <p className="case-section-label">{sectionLabel("The brief")}</p>
+                <div className="case-section-body">
+                  <h2>What the business actually needed.</h2>
+                  <p>{project.brief}</p>
+                </div>
+              </section>
+            ) : null}
+
+            {project.approach ? (
+              <section className="case-section" data-reveal>
+                <p className="case-section-label">
+                  {sectionLabel("The approach")}
+                </p>
+                <div className="case-section-body">
+                  <h2>Design decisions, made in the open.</h2>
+                  <p>{project.approach}</p>
+                  <p>{project.description}</p>
+                </div>
+              </section>
+            ) : null}
+
+            {project.highlights?.length ? (
+              <section className="case-section" data-reveal>
+                <p className="case-section-label">
+                  {sectionLabel("The details")}
+                </p>
+                <div className="case-section-body">
+                  <h2>What carries the product.</h2>
+                  <div className="case-highlights">
+                    {project.highlights.map((highlight, highlightIndex) => (
+                      <div className="highlight-card" key={highlight.title}>
+                        <span>
+                          {String(highlightIndex + 1).padStart(2, "0")}
+                        </span>
+                        <h3>{highlight.title}</h3>
+                        <p>{highlight.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : null}
+
+            {project.images?.length ? (
+              <section className="case-section" data-reveal>
+                <p className="case-section-label">
+                  {sectionLabel("The build")}
+                </p>
+                <div className="case-section-body">
+                  <h2>Inside the finished product.</h2>
+                  <div className="case-gallery">
+                    {project.images.map((image) => (
+                      <figure
+                        className={image.wide ? "wide" : undefined}
+                        key={image.src}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width ?? 1440}
+                          height={image.height ?? 1000}
+                          sizes={
+                            image.wide
+                              ? "(max-width: 900px) 100vw, 1100px"
+                              : "(max-width: 900px) 100vw, 550px"
+                          }
+                        />
+                        {image.caption ? (
+                          <figcaption>{image.caption}</figcaption>
+                        ) : null}
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : null}
+
+            {project.video ? (
+              <section className="case-section" id="video" data-reveal>
+                <p className="case-section-label">
+                  {sectionLabel("In motion")}
+                </p>
+                <div className="case-section-body">
+                  <h2>The walkthrough.</h2>
+                  <p>
+                    The finished front end, recorded end to end — the same
+                    experience a client sees, not a static mockup.
+                  </p>
+                  <div style={{ marginTop: "2rem" }}>
+                    <VideoFrame
+                      src={project.video}
+                      poster={project.poster}
+                      label={`Project video · ${project.number}`}
+                      meta={`EO / ${project.number}`}
+                      caption={`A screen-recorded walkthrough of ${project.title}.`}
+                      aspect={project.videoAspect}
+                      portrait={project.videoPortrait}
+                      silent={project.videoPortrait}
+                    />
+                  </div>
+                </div>
+              </section>
+            ) : null}
+
+            <section className="case-section" data-reveal>
+              <p className="case-section-label">{sectionLabel("The stack")}</p>
+              <div className="case-section-body">
+                <h2>What it is built with.</h2>
+                <ul className="case-stack">
+                  {project.tech.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+                <p>
+                  Engagement: {project.services.join(", ")}. {project.role}.
+                </p>
+                <div className="case-cta">
+                  <a
+                    className="btn btn--ink"
+                    href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
+                      `I'd like to know more about ${project.title}`,
+                    )}`}
+                  >
+                    Ask about this project
+                    <span className="btn__arrow">
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </span>
+                  </a>
+                  <Link className="btn btn--outline" href="/#work">
+                    Back to the index
+                  </Link>
+                </div>
+              </div>
+            </section>
           </div>
-        </article>
-      </main>
-      <SiteFooter />
+        </div>
+      </article>
+
+      <Link className="next-project" href={`/projects/${nextProject.slug}`}>
+        <div className="shell next-project-inner">
+          <div>
+            <span className="mono">Next project · {nextProject.number}</span>
+            <h2>{nextProject.title}</h2>
+          </div>
+          <span className="next-project-arrow">
+            <ArrowUpRight size={26} aria-hidden="true" />
+          </span>
+        </div>
+      </Link>
     </>
   );
 }

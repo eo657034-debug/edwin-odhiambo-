@@ -1,34 +1,82 @@
 import type { Metadata } from "next";
+import { Instrument_Serif, Inter } from "next/font/google";
+import Navbar from "@/components/navbar";
+import SiteFooter from "@/components/site-footer";
+import Reveal from "@/components/reveal";
+import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const title = "Edwin Odhiambo — Design engineer & product builder";
+const description =
+  "Independent design engineer in Nairobi building considered websites, booking platforms, and internal systems for real businesses. Selected work includes Flevie's Beauty, Matatu OS, and Adhis Beauty Inn.";
+
 export const metadata: Metadata = {
-  title: "Edwin Odhiambo — Web Developer & Product Builder",
-  description:
-    "I build thoughtful websites and digital systems that help real businesses do better work. Independent web developer based in Kenya.",
+  title: {
+    default: title,
+    template: "%s — Edwin Odhiambo",
+  },
+  description,
   keywords: [
     "Edwin Odhiambo",
-    "web developer Kenya",
-    "Next.js developer",
-    "React developer",
-    "business software",
+    "design engineer Nairobi",
+    "Next.js developer Kenya",
+    "product designer",
+    "booking platform",
+    "Flevie's Beauty",
+    "Matatu OS",
   ],
-  authors: [{ name: "Edwin Odhiambo" }],
-  creator: "Edwin Odhiambo",
-  publisher: "Edwin Odhiambo",
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   openGraph: {
-    title: "Edwin Odhiambo — Web Developer & Product Builder",
-    description:
-      "Thoughtful websites and digital systems for people doing meaningful work.",
+    title,
+    description,
     type: "website",
     locale: "en_KE",
-    siteName: "Edwin Odhiambo",
+    siteName: siteConfig.name,
   },
   twitter: {
-    card: "summary",
-    title: "Edwin Odhiambo — Web Developer & Product Builder",
-    description:
-      "Thoughtful websites and digital systems for people doing meaningful work.",
+    card: "summary_large_image",
+    title,
+    description,
   },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  jobTitle: siteConfig.role,
+  email: `mailto:${siteConfig.email}`,
+  telephone: siteConfig.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nairobi",
+    addressCountry: "KE",
+  },
+  url: "https://edwinodhiambo.com",
+  sameAs: [siteConfig.socials.github, siteConfig.socials.linkedin],
+  knowsAbout: [
+    "Product design",
+    "Design engineering",
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+  ],
 };
 
 export default function RootLayout({
@@ -37,8 +85,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <Reveal />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+      </body>
     </html>
   );
 }

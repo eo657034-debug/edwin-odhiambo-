@@ -27,14 +27,14 @@ export default function WhatsAppContact() {
         onChange={(event) => setMessage(event.target.value)}
       />
       <a
-        className="button button-dark whatsapp-contact-button"
+        className="btn btn--ember whatsapp-contact-button"
         href={whatsappUrl}
         target="_blank"
         rel="noreferrer"
       >
-        <MessageCircle size={17} />
-        Send message on WhatsApp
-        <ArrowUpRight size={17} />
+        <MessageCircle size={15} aria-hidden="true" />
+        Send on WhatsApp
+        <ArrowUpRight size={15} aria-hidden="true" />
       </a>
       <p className="whatsapp-contact-note">
         Opens a WhatsApp chat with +254 748 461 162. Review and send your message in WhatsApp.
