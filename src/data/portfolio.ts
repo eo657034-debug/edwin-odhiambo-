@@ -26,7 +26,8 @@ export type ProjectTheme =
   | "beauty"
   | "matatu"
   | "business"
-  | "adhis";
+  | "adhis"
+  | "painting";
 
 export type ProjectImage = {
   src: string;
@@ -55,14 +56,14 @@ export type Project = {
   indexTitle: string;
   category: string;
   discipline: string;
-  status: ProjectStatus;
+  status?: ProjectStatus;
   summary: string;
   description: string;
   brief?: string;
   approach?: string;
-  role: string;
-  services: string[];
-  tech: string[];
+  role?: string;
+  services?: string[];
+  tech?: string[];
   theme: ProjectTheme;
   image?: string;
   imageAlt?: string;
@@ -278,6 +279,9 @@ export const projects: Project[] = [
       "Fleet monitoring dashboard with vehicle tracking and route data.",
     imageWidth: 800,
     imageHeight: 1340,
+    video: "/videos/matatu-os-passenger.mp4",
+    poster: "/images/posters/matatu-os-passenger.jpg",
+    videoAspect: "16 / 9",
     highlights: [
       {
         title: "Every route, in view",
@@ -376,6 +380,42 @@ export const projects: Project[] = [
       {
         title: "A walkthrough the owner can use",
         text: "The finished site was recorded end to end, giving the team a simple way to show the experience to clients.",
+      },
+    ],
+  },
+  {
+    id: "allan-paints",
+    number: "07",
+    slug: "allan-paints",
+    title: "Allan Paints",
+    indexTitle: "Allan Paints",
+    category: "Painting · Website",
+    discipline: "Website walkthrough",
+    summary:
+      "A website for Allan Paints, presenting interior, exterior and commercial painting services alongside project photography and enquiry options.",
+    description:
+      "The recording presents the Allan Paints website, from its “Thoughtful colour. Beautifully finished spaces.” introduction through painting services, finished-space imagery and contact options.",
+    theme: "painting",
+    image: "/images/posters/allan-paints.jpg",
+    imageAlt:
+      "Allan Paints website hero with the headline “Thoughtful colour. Beautifully finished spaces.” beside a finished interior.",
+    imageWidth: 1280,
+    imageHeight: 720,
+    video: "/videos/allan-paints.mp4",
+    poster: "/images/posters/allan-paints.jpg",
+    videoAspect: "16 / 9",
+    highlights: [
+      {
+        title: "Painting and finishing services",
+        text: "The service cards cover interior, exterior, residential and commercial painting, along with decorative finishes and ceiling painting.",
+      },
+      {
+        title: "Finished-space imagery",
+        text: "A project gallery and featured work sections show photographs of painted interiors and finishes.",
+      },
+      {
+        title: "Clear enquiry options",
+        text: "A quotation button and WhatsApp contact remain visible through the site.",
       },
     ],
   },
