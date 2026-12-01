@@ -40,9 +40,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const index = projects.findIndex((item) => item.id === project.id);
   const nextProject = projects[(index + 1) % projects.length];
-  const wideMedia = Boolean(project.images?.length);
   const imageWidth = project.imageWidth ?? 1440;
   const imageHeight = project.imageHeight ?? 1000;
+  const wideMedia = Boolean(project.images?.length) || imageWidth >= imageHeight;
 
   const sectionNames = [
     project.brief ? "The brief" : null,
@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     project.highlights?.length ? "The details" : null,
     project.images?.length ? "The build" : null,
     project.video ? "In motion" : null,
-    "The stack",
+    project.tech?.length ? "The stack" : null,
   ].filter((name): name is string => Boolean(name));
 
   const sectionLabel = (name: string) =>
@@ -73,9 +73,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <Link className="case-back" href="/#work">
                 <ArrowLeft size={14} aria-hidden="true" /> Index
               </Link>
-              <span className="status-pill">
-                {project.status} · {project.number}
-              </span>
+              {project.status ? (
+                <span className="status-pill">
+                  {project.status} · {project.number}
+                </span>
+              ) : null}
             </div>
 
             <div className="case-hero-grid">
@@ -109,30 +111,44 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             </div>
 
-            <div className="case-meta">
-              <div>
-                <span>Role</span>
-                <p>{project.role}</p>
+            {project.role ||
+            project.services?.length ||
+            project.tech?.length ||
+            project.status ||
+            project.liveUrl ? (
+              <div className="case-meta">
+                {project.role ? (
+                  <div>
+                    <span>Role</span>
+                    <p>{project.role}</p>
+                  </div>
+                ) : null}
+                {project.services?.length ? (
+                  <div>
+                    <span>Disciplines</span>
+                    <p>{project.services.join(" · ")}</p>
+                  </div>
+                ) : null}
+                {project.tech?.length ? (
+                  <div>
+                    <span>Stack</span>
+                    <p>{project.tech.join(", ")}</p>
+                  </div>
+                ) : null}
+                {project.status || project.liveUrl ? (
+                  <div>
+                    <span>Status</span>
+                    <p>
+                      {project.liveUrl
+                        ? "Live · in production"
+                        : project.status === "Concept"
+                          ? "Concept · product study"
+                          : "Live · client project"}
+                    </p>
+                  </div>
+                ) : null}
               </div>
-              <div>
-                <span>Disciplines</span>
-                <p>{project.services.join(" · ")}</p>
-              </div>
-              <div>
-                <span>Stack</span>
-                <p>{project.tech.join(", ")}</p>
-              </div>
-              <div>
-                <span>Status</span>
-                <p>
-                  {project.liveUrl
-                    ? "Live · in production"
-                    : project.status === "Concept"
-                      ? "Concept · product study"
-                      : `${project.status} · client project`}
-                </p>
-              </div>
-            </div>
+            ) : null}
           </div>
         </header>
 
@@ -159,7 +175,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   <span>
                     {project.title} · {project.category}
                   </span>
-                  <span>{project.status}</span>
+                  {project.status ? <span>{project.status}</span> : null}
                 </figcaption>
               </figure>
             </div>
@@ -253,10 +269,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {sectionLabel("In motion")}
                 </p>
                 <div className="case-section-body">
-                  <h2>The walkthrough.</h2>
+                  <h2>The project in motion.</h2>
                   <p>
-                    The finished front end, recorded end to end — the same
-                    experience a client sees, not a static mockup.
+                    A screen recording of the project experience, rather than a
+                    static mockup.
                   </p>
                   <div style={{ marginTop: "2rem" }}>
                     <VideoFrame
@@ -275,17 +291,32 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ) : null}
 
             <section className="case-section" data-reveal>
-              <p className="case-section-label">{sectionLabel("The stack")}</p>
+              <p className="case-section-label">
+                {project.tech?.length
+                  ? sectionLabel("The stack")
+                  : "Next steps"}
+              </p>
               <div className="case-section-body">
-                <h2>What it is built with.</h2>
-                <ul className="case-stack">
-                  {project.tech.map((technology) => (
-                    <li key={technology}>{technology}</li>
-                  ))}
-                </ul>
-                <p>
-                  Engagement: {project.services.join(", ")}. {project.role}.
-                </p>
+                <h2>
+                  {project.tech?.length
+                    ? "What it is built with."
+                    : "Want to know more about this project?"}
+                </h2>
+                {project.tech?.length ? (
+                  <ul className="case-stack">
+                    {project.tech.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {project.services?.length || project.role ? (
+                  <p>
+                    {project.services?.length
+                      ? `Engagement: ${project.services.join(", ")}. `
+                      : ""}
+                    {project.role ?? ""}
+                  </p>
+                ) : null}
                 <div className="case-cta">
                   <a
                     className="btn btn--ink"

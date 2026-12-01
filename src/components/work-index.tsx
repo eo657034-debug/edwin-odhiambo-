@@ -73,11 +73,13 @@ export default function WorkIndex({ projects }: Props) {
           </span>
           <span className="work-discipline">{project.discipline}</span>
           <span className="work-status">
-            <span
-              className={`status-dot${project.status === "Concept" ? " status-dot--concept" : ""}`}
-            >
-              {project.status}
-            </span>
+            {project.status ? (
+              <span
+                className={`status-dot${project.status === "Concept" ? " status-dot--concept" : ""}`}
+              >
+                {project.status}
+              </span>
+            ) : null}
           </span>
           <span className="work-arrow" aria-hidden="true">
             <ArrowUpRight size={16} />

@@ -85,7 +85,7 @@ export default function HomePage() {
 
           <div className="hero-stats">
             <div className="hero-stat">
-              <strong>06</strong>
+              <strong>07</strong>
               <span>
                 Selected
                 <br />
@@ -93,7 +93,7 @@ export default function HomePage() {
               </span>
             </div>
             <div className="hero-stat">
-              <strong>04</strong>
+              <strong>05</strong>
               <span>
                 Industries
                 <br />
@@ -162,12 +162,14 @@ export default function HomePage() {
 
           <div className="stat-row">
             <div className="stat" data-reveal>
-              <strong>06</strong>
+              <strong>07</strong>
               <span>Selected projects in the index</span>
             </div>
             <div className="stat" data-reveal style={delay(80)}>
-              <strong>04</strong>
-              <span>Industries — beauty, education, mobility, business</span>
+              <strong>05</strong>
+              <span>
+                Industries — beauty, education, mobility, business, painting
+              </span>
             </div>
             <div className="stat" data-reveal style={delay(160)}>
               <strong>01</strong>
@@ -187,7 +189,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="work-count">
-              06 projects
+              07 projects
               <br />
               Live products and considered concepts
             </p>
