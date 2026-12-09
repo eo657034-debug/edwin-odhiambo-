@@ -44,4 +44,6 @@ The homepage opens with the beauty project image. The Adhis Beauty Inn walkthrou
 5. Check the navigation, videos, project cards and contact form at desktop and mobile widths.
 6. Add live project links only after confirming the public URLs.
 
+The `Keep Render warm` GitHub Actions workflow pings the homepage every 10 minutes and retries failed requests. This can reduce free-tier cold starts, but GitHub may delay scheduled runs, so it cannot guarantee an instant first load.
+
 No production domain is hard-coded in the app. Once a domain is selected, configure it with Render and add it to the site's metadata configuration if canonical URLs or generated social images are introduced.
