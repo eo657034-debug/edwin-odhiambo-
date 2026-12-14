@@ -1460,6 +1460,12 @@ p {
   font-size: 0.72rem;
 }
 
+.case-video-list {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 2rem;
+}
+
 .video-caption span:last-child {
   font-family: var(--mono);
   font-size: 0.55rem;
