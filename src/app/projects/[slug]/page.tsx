@@ -53,6 +53,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const imageWidth = project.imageWidth ?? 1440;
   const imageHeight = project.imageHeight ?? 1000;
   const wideMedia = Boolean(project.images?.length) || imageWidth >= imageHeight;
+  const projectVideos =
+    project.videos ??
+    (project.video
+      ? [
+          {
+            title: `Project video · ${project.number}`,
+            meta: `EO / ${project.number}`,
+            src: project.video,
+            poster: project.poster,
+            caption: `A screen-recorded walkthrough of ${project.title}.`,
+            aspect: project.videoAspect,
+            portrait: project.videoPortrait,
+            silent: project.videoPortrait,
+          },
+        ]
+      : []);
 
   const sectionNames = [
     project.brief ? "The brief" : null,
@@ -60,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     project.architecture ? "System view" : null,
     project.highlights?.length ? "The details" : null,
     project.images?.length ? "The build" : null,
-    project.video ? "In motion" : null,
+    projectVideos.length ? "In motion" : null,
     project.tech?.length ? "The stack" : null,
   ].filter((name): name is string => Boolean(name));
 
@@ -71,8 +87,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     ? { href: project.liveUrl, label: "Visit live site", external: true }
     : project.status === "Concept"
       ? { href: "/#contact", label: "Discuss the concept", external: false }
-      : project.video
-        ? { href: "#video", label: "Watch the walkthrough", external: false }
+      : projectVideos.length
+        ? {
+            href: "#video",
+            label:
+              projectVideos.length > 1
+                ? "Watch the walkthroughs"
+                : "Watch the walkthrough",
+            external: false,
+          }
         : null;
 
   return (
@@ -290,7 +313,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </section>
             ) : null}
 
-            {project.video ? (
+            {projectVideos.length ? (
               <section className="case-section" id="video" data-reveal>
                 <p className="case-section-label">
                   {sectionLabel("In motion")}
@@ -301,17 +324,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     A screen recording of the project experience, rather than a
                     static mockup.
                   </p>
-                  <div style={{ marginTop: "2rem" }}>
-                    <VideoFrame
-                      src={project.video}
-                      poster={project.poster}
-                      label={`Project video · ${project.number}`}
-                      meta={`EO / ${project.number}`}
-                      caption={`A screen-recorded walkthrough of ${project.title}.`}
-                      aspect={project.videoAspect}
-                      portrait={project.videoPortrait}
-                      silent={project.videoPortrait}
-                    />
+                  <div className="case-video-list">
+                    {projectVideos.map((video) => (
+                      <VideoFrame
+                        key={video.src}
+                        src={video.src}
+                        poster={video.poster}
+                        label={video.title}
+                        meta={video.meta}
+                        caption={video.caption}
+                        aspect={video.aspect}
+                        portrait={video.portrait}
+                        silent={video.silent}
+                      />
+                    ))}
                   </div>
                 </div>
               </section>

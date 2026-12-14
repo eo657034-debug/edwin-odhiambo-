@@ -56,6 +56,17 @@ export type ProjectArchitecture = {
   note: string;
 };
 
+export type ProjectVideo = {
+  title: string;
+  meta: string;
+  src: string;
+  poster?: string;
+  caption: string;
+  aspect?: string;
+  portrait?: boolean;
+  silent?: boolean;
+};
+
 export type Project = {
   id: string;
   number: string;
@@ -78,6 +89,7 @@ export type Project = {
   imageWidth?: number;
   imageHeight?: number;
   images?: ProjectImage[];
+  videos?: ProjectVideo[];
   video?: string;
   poster?: string;
   videoPortrait?: boolean;
@@ -152,6 +164,16 @@ export const projects: Project[] = [
         caption: "The detail is the product.",
         width: 960,
         height: 1280,
+      },
+    ],
+    videos: [
+      {
+        title: "Flevie's Beauty walkthrough",
+        meta: "PUBLIC SITE",
+        src: "/videos/flevies-beauty-walkthrough.mp4",
+        poster: "/images/posters/flevies-beauty-walkthrough.jpg",
+        caption: "A screen-recorded tour of the Flevie's Beauty website.",
+        aspect: "1600 / 780",
       },
     ],
     liveUrl: "https://flevies-beauty.onrender.com",
@@ -310,9 +332,32 @@ export const projects: Project[] = [
       "Fleet monitoring dashboard with vehicle tracking and route data.",
     imageWidth: 800,
     imageHeight: 1340,
-    video: "/videos/matatu-os-passenger.mp4",
-    poster: "/images/posters/matatu-os-passenger.jpg",
-    videoAspect: "16 / 9",
+    videos: [
+      {
+        title: "Passenger app",
+        meta: "PASSENGER",
+        src: "/videos/matatu-os-passenger.mp4",
+        poster: "/images/posters/matatu-os-passenger.jpg",
+        caption: "A walkthrough of the passenger-facing Matatu OS concept.",
+        aspect: "16 / 9",
+      },
+      {
+        title: "Driver app",
+        meta: "DRIVER",
+        src: "/videos/matatu-os-driver.mp4",
+        poster: "/images/posters/matatu-os-driver.jpg",
+        caption: "The driver experience, shown in the supplied screen recording.",
+        aspect: "1600 / 820",
+      },
+      {
+        title: "SACCO Admin",
+        meta: "OPERATIONS",
+        src: "/videos/matatu-os-admin.mp4",
+        poster: "/images/posters/matatu-os-admin.jpg",
+        caption: "The SACCO administration experience, shown in the supplied screen recording.",
+        aspect: "810 / 640",
+      },
+    ],
     highlights: [
       {
         title: "Vehicle and route visibility",
@@ -443,9 +488,16 @@ export const projects: Project[] = [
       "Allan Paints website hero with the headline “Thoughtful colour. Beautifully finished spaces.” beside a finished interior.",
     imageWidth: 1280,
     imageHeight: 720,
-    video: "/videos/allan-paints.mp4",
-    poster: "/images/posters/allan-paints.jpg",
-    videoAspect: "16 / 9",
+    videos: [
+      {
+        title: "Allan Paints website walkthrough",
+        meta: "WEBSITE",
+        src: "/videos/allan-paints-walkthrough.mp4",
+        poster: "/images/posters/allan-paints-walkthrough.jpg",
+        caption: "A screen-recorded tour of the Allan Paints website.",
+        aspect: "1600 / 780",
+      },
+    ],
     highlights: [
       {
         title: "Painting and finishing services",
