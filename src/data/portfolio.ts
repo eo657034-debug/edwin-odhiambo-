@@ -1,15 +1,17 @@
 export const siteConfig = {
   name: "Edwin Odhiambo",
-  role: "Product designer & developer",
+  role: "Full Stack Developer",
+  url: "https://edwin-odhiambo.onrender.com",
   email: "eo657034@gmail.com",
-  phone: "+254748387963",
-  phoneDisplay: "+254 748 387 963",
-  whatsapp: "254748461162",
+  phone: "+254748461162",
+  phoneDisplay: "+254 748 461 162",
+  whatsapp: "254748387963",
+  whatsappDisplay: "+254 748 387 963",
   location: "Nairobi, Kenya",
   availability: "Available for select projects",
   socials: {
     github: "https://github.com/edwin-odhiambo",
-    linkedin: "https://linkedin.com/in/edwin-odhiambo",
+    linkedin: "https://linkedin.com/in/edwin-odhiambo-7091013a9",
   },
 };
 
@@ -48,6 +50,12 @@ export type ProjectHighlight = {
   text: string;
 };
 
+export type ProjectArchitecture = {
+  label: string;
+  layers: string[];
+  note: string;
+};
+
 export type Project = {
   id: string;
   number: string;
@@ -78,6 +86,7 @@ export type Project = {
   featured?: boolean;
   metrics?: ProjectMetric[];
   highlights?: ProjectHighlight[];
+  architecture?: ProjectArchitecture;
 };
 
 export const projects: Project[] = [
@@ -166,6 +175,17 @@ export const projects: Project[] = [
         text: "A password-protected console for the catalogue, settings, blocked dates and appointment requests — signed sessions, Zod validation and no direct database access from the browser.",
       },
     ],
+    architecture: {
+      label: "Portfolio-described architecture",
+      layers: [
+        "Visitors and studio staff",
+        "Next.js public site and protected owner console",
+        "Server-side booking and availability rules",
+        "PostgreSQL appointment data",
+      ],
+      note:
+        "This high-level view reflects the existing portfolio description and linked live project. Its application source is not part of this repository, so internal APIs and deployment details are not independently verified here.",
+    },
   },
   {
     id: "school-system",
@@ -207,6 +227,17 @@ export const projects: Project[] = [
         text: "Clear hierarchy, quick scanning and no unnecessary ceremony in the flows used every morning.",
       },
     ],
+    architecture: {
+      label: "Proposed application domains · implementation unverified",
+      layers: [
+        "Student and class administration",
+        "Attendance, fees and payment tracking",
+        "Teacher, parent and student access",
+        "Administrative reporting",
+      ],
+      note:
+        "These are the intended domains in the supplied project specification. No school application source or public demo is linked in this repository, so deployed modules and infrastructure cannot be verified here.",
+    },
   },
   {
     id: "wangui-beauty",
@@ -256,7 +287,7 @@ export const projects: Project[] = [
   {
     id: "matatu-os",
     number: "04",
-    slug: "matatu-monitoring",
+    slug: "matatu-os",
     title: "Matatu OS",
     indexTitle: "Matatu OS",
     category: "Mobility · Product concept",
@@ -284,18 +315,29 @@ export const projects: Project[] = [
     videoAspect: "16 / 9",
     highlights: [
       {
-        title: "Every route, in view",
-        text: "Live vehicle location and route context, designed for a glance rather than a spreadsheet.",
+        title: "Vehicle and route visibility",
+        text: "The concept explores putting vehicle location and route context in one view. Live GPS tracking is not claimed as an implemented feature.",
       },
       {
         title: "SACCO operations",
-        text: "One shared picture for the office and the road, with the permissions each side needs.",
+        text: "The product brief describes shared operations across office and driver workflows. A production workflow or role-based access system is not verified here.",
       },
       {
-        title: "Insight without noise",
-        text: "Trip and fleet signals surfaced only when they change a decision.",
+        title: "Trip and fleet insight",
+        text: "Trip and fleet signals are part of the proposed product direction; no operating backend or live data integration is linked.",
       },
     ],
+    architecture: {
+      label: "Proposed product structure · concept only",
+      layers: [
+        "Creator, admin, driver and passenger experiences",
+        "Proposed vehicle, fleet and trip workflows",
+        "Shared service and identity boundaries · not verified",
+        "Database and GPS integrations · not verified",
+      ],
+      note:
+        "These domains come from the supplied project brief. Matatu OS is listed as a concept; this repository contains no application source, API, database or live GPS integration to confirm them as shipped.",
+    },
   },
   {
     id: "business-handler",
@@ -434,7 +476,7 @@ export const skillGroups = [
   },
   {
     label: "Delivery",
-    items: ["Docker", "Vitest", "CI checks", "Observability"],
+    items: ["Git", "GitHub", "Render", "Environment configuration"],
   },
 ];
 
@@ -443,31 +485,31 @@ export const skills = skillGroups.flatMap((group) => group.items);
 export const capabilities = [
   {
     number: "01",
-    title: "Design engineering",
+    title: "Frontend engineering",
     description:
-      "Interfaces designed and built by the same hand. No handoff gap, no fidelity lost between the mockup and the browser.",
-    items: ["Art direction", "Interaction design", "Design systems"],
+      "Responsive, component-driven interfaces built with typed React and Next.js, with accessible interaction patterns.",
+    items: ["TypeScript", "React & Next.js", "Responsive UI", "Accessibility"],
   },
   {
     number: "02",
-    title: "Product thinking",
+    title: "Backend engineering",
     description:
-      "The hard part is deciding what not to build. I map the real workflow, find the load-bearing edge cases and scope toward them.",
-    items: ["Discovery", "Flow design", "Scoping"],
+      "Server-side application logic, validated requests, clear error responses and integrations that fail visibly.",
+    items: ["Node.js", "API routes", "Validation", "Error handling"],
   },
   {
     number: "03",
-    title: "Systems & data",
+    title: "Data & application systems",
     description:
-      "Server-side rules, relational models and validation that keep the product honest once real people start using it.",
-    items: ["PostgreSQL", "API design", "Auth & permissions"],
+      "Relational data and business rules described in the linked project work, with careful boundaries around access and application state.",
+    items: ["PostgreSQL", "Prisma", "Business logic", "Auth & permissions"],
   },
   {
     number: "04",
-    title: "Performance & care",
+    title: "Delivery & operations",
     description:
-      "Fast pages, accessible defaults and measured delivery. The details that decide whether a product feels expensive.",
-    items: ["Core Web Vitals", "Accessibility", "Deployment"],
+      "Version-controlled work, production builds and environment-based configuration for deployment.",
+    items: ["Git & GitHub", "Render", "Environment config", "Performance"],
   },
 ];
 

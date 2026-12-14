@@ -1,6 +1,6 @@
 # Edwin Odhiambo — Portfolio
 
-A responsive portfolio built with Next.js App Router, React, TypeScript and CSS. Visitors can send a direct WhatsApp message from the contact section; the existing email API remains available.
+A responsive engineering portfolio built with Next.js App Router, React, TypeScript and CSS. The welcome section uses Edwin's supplied photograph. Project case studies remain available under `/projects/`; Matatu OS is at `/projects/matatu-os`, with the former `/projects/matatu-monitoring` path redirecting to it. Visitors can send a direct WhatsApp message from the contact section; the existing email API remains available.
 
 ## Run locally
 
@@ -33,17 +33,17 @@ npm run typecheck
 npm run build
 ```
 
-The homepage opens with the beauty project image. The Adhis Beauty Inn walkthrough is on `/featured`; the Wangui Beauty Bar, Allan Paints and Matatu OS walkthroughs are on their project pages. Videos are served from `public/videos/`, with native controls and lightweight poster images. Project image assets are in `public/images/`; each project card links to a detail page under `/projects/`. The four optimized videos total about 24 MB.
+The homepage opens with the supplied portrait from `public/images/edwin-hero.jpg`. The Adhis Beauty Inn walkthrough is on `/featured`; other project walkthroughs and case studies are linked from the work index. Videos are served from `public/videos/`, with native controls and poster images. Project images are in `public/images/`. The app generates `robots.txt` and `sitemap.xml` from the public routes and project index.
 
 ## Launch checklist
 
 1. The `edwin-odhiambo` Render web service is connected to this repository's `main` branch. Merging a change to `main` triggers its configured `npm ci && npm run build` build and `npm run start` start command.
 2. Set `RESEND_API_KEY`, `CONTACT_EMAIL`, `CONTACT_FROM_EMAIL`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the Render service's environment settings to enable email delivery and rate limiting. Use a sender address verified with Resend for production, and get the Upstash values from the Redis database's REST API credentials. Do not put secrets in GitHub or source files.
-3. Confirm the homepage and project videos load over HTTPS after deployment.
+3. Confirm the homepage, hero photograph, project pages and videos load over HTTPS after deployment.
 4. Submit a real contact message and confirm it arrives at `CONTACT_EMAIL`.
 5. Check the navigation, videos, project cards and contact form at desktop and mobile widths.
 6. Add live project links only after confirming the public URLs.
 
-The `Keep Render warm` GitHub Actions workflow pings the homepage every 10 minutes and retries failed requests. This can reduce free-tier cold starts, but GitHub may delay scheduled runs, so it cannot guarantee an instant first load.
+The `Keep Render warm` GitHub Actions workflow pings the Render homepage every 10 minutes and retries failed requests. This can reduce free-tier cold starts, but GitHub may delay scheduled runs, so it cannot guarantee an instant first load.
 
-No production domain is hard-coded in the app. Once a domain is selected, configure it with Render and add it to the site's metadata configuration if canonical URLs or generated social images are introduced.
+The public Render URL is used for canonical metadata, social sharing previews and the sitemap. Project routes and portfolio descriptions are not a substitute for source access to the separately deployed project applications; implementation details and live links should only be expanded when those systems can be verified.

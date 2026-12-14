@@ -37,7 +37,8 @@ export default function WhatsAppContact() {
         <ArrowUpRight size={15} aria-hidden="true" />
       </a>
       <p className="whatsapp-contact-note">
-        Opens a WhatsApp chat with +254 748 461 162. Review and send your message in WhatsApp.
+        Opens a WhatsApp chat with {siteConfig.whatsappDisplay}. Review and send
+        your message in WhatsApp.
       </p>
     </div>
   );

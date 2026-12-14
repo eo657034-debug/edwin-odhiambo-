@@ -22,91 +22,52 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" id="home">
+        <Image
+          className="hero-background"
+          src="/images/edwin-hero.jpg"
+          alt="Edwin Odhiambo seated at a laptop in an outdoor market."
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+        />
         <div className="shell">
           <div className="hero-grid">
             <div className="hero-copy">
               <p className="hero-eyebrow">
                 <span className="line" />
-                Design engineer · Nairobi, Kenya
+                FULL STACK DEVELOPER
               </p>
               <h1 className="hero-title">
-                Websites and systems that
-                <em>earn their keep.</em>
+                <span>EDWIN</span>
+                <span>ODHIAMBO.</span>
               </h1>
+              <p className="hero-manifesto">
+                Engineering systems. Building solutions. Creating impact.
+              </p>
               <p className="hero-lead">
-                I&rsquo;m Edwin Odhiambo. I design and build considered digital
-                products for real businesses — editorial brand sites, booking
-                platforms and internal tools that hold up under daily use.
+                I design, architect and develop digital systems, transforming
+                business requirements into functional, maintainable and
+                scalable software solutions.
               </p>
               <div className="hero-actions">
                 <Link className="btn btn--ember" href="#work">
-                  Selected work
+                  Explore my engineering work
                   <span className="btn__arrow">
                     <ArrowDownRight size={14} aria-hidden="true" />
                   </span>
                 </Link>
-                <Link className="btn btn--on-ink" href="#contact">
-                  Start a project
+                <Link className="btn btn--on-ink" href="#studio">
+                  About me
                   <span className="btn__arrow">
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </span>
                 </Link>
               </div>
               <p className="hero-note">
-                <i />
-                {siteConfig.availability} · {siteConfig.location}
+                <i aria-hidden="true" />
+                {siteConfig.location} · {siteConfig.availability}
               </p>
-            </div>
-
-            <figure className="hero-visual" data-reveal style={delay(180)}>
-              <div className="hero-shot">
-                <div className="shot-chrome">
-                  <span className="shot-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>flevies-beauty.onrender.com</span>
-                </div>
-                <Image
-                  src="/images/flevies/flevies-live-desktop.png"
-                  alt="The live Flevie's Beauty website: an editorial headline over a warm arch-cropped portrait."
-                  width={1440}
-                  height={1000}
-                  priority
-                  sizes="(max-width: 900px) 100vw, 620px"
-                />
-              </div>
-              <figcaption className="hero-caption">
-                <b>Live</b> Flevie&rsquo;s Beauty — booking platform
-              </figcaption>
-            </figure>
-          </div>
-
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <strong>07</strong>
-              <span>
-                Selected
-                <br />
-                projects
-              </span>
-            </div>
-            <div className="hero-stat">
-              <strong>05</strong>
-              <span>
-                Industries
-                <br />
-                in the index
-              </span>
-            </div>
-            <div className="hero-stat">
-              <strong>01</strong>
-              <span>
-                Hand on the
-                <br />
-                entire build
-              </span>
             </div>
           </div>
         </div>
@@ -132,7 +93,7 @@ export default function HomePage() {
             <div className="manifesto-label">
               <p className="section-kicker">The studio</p>
               <p>
-                Independent by choice. One design engineer, start to finish.
+                Independent by choice. One full-stack developer, start to finish.
               </p>
             </div>
 
