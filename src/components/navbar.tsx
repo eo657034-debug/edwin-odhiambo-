@@ -3,7 +3,7 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/portfolio";
 
 const links = [
@@ -17,6 +17,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -37,7 +38,10 @@ export default function Navbar() {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
 
@@ -73,6 +77,7 @@ export default function Navbar() {
           </nav>
 
           <button
+            ref={menuButtonRef}
             className="menu-toggle"
             type="button"
             aria-label={open ? "Close navigation" : "Open navigation"}
@@ -92,7 +97,7 @@ export default function Navbar() {
       <nav
         className={`mobile-nav${open ? " is-open" : ""}`}
         id="mobile-navigation"
-        aria-label="Mobile"
+        aria-label="Mobile navigation"
         aria-hidden={!open}
       >
         {links.map((link) => (

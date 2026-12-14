@@ -93,29 +93,27 @@ export default function HomePage() {
             <div className="manifesto-label">
               <p className="section-kicker">The studio</p>
               <p>
-                Independent by choice. One full-stack developer, start to finish.
+                One accountable engineering partner, from first conversation to
+                release.
               </p>
             </div>
 
             <div>
               <p className="manifesto-statement" data-reveal>
-                Most digital work is decoration. I build the other kind — the
-                kind a business relies on, then{" "}
-                <em>grows into.</em>
+                Good software makes complex work feel clear — and remains
+                dependable as a business <em>grows.</em>
               </p>
 
               <div className="manifesto-body">
                 <p data-reveal style={delay(80)}>
-                  A website is not a mood board. It is the first conversation a
-                  client has with the work, and often the last one before they
-                  decide. That is why I design in the browser, with real
-                  content, real constraints and real people in view.
+                  Every project starts with the work people need to do. I map
+                  the workflow, constraints and decision points before settling
+                  on an interface or technology.
                 </p>
                 <p data-reveal style={delay(160)}>
-                  I work across the whole build — the type, the flow, the
-                  database, the deployment. One hand, from the first sketch to
-                  the last edge case. Fewer meetings, fewer translations, fewer
-                  things lost along the way.
+                  Then I carry those decisions through design, application
+                  logic, data and deployment. Trade-offs stay visible, and the
+                  next steps are clear.
                 </p>
               </div>
             </div>
@@ -123,18 +121,16 @@ export default function HomePage() {
 
           <div className="stat-row">
             <div className="stat" data-reveal>
-              <strong>07</strong>
-              <span>Selected projects in the index</span>
+              <strong>01</strong>
+              <span>Understand the problem before choosing the tools</span>
             </div>
             <div className="stat" data-reveal style={delay(80)}>
-              <strong>05</strong>
-              <span>
-                Industries — beauty, education, mobility, business, painting
-              </span>
+              <strong>02</strong>
+              <span>Keep product, engineering and delivery connected</span>
             </div>
             <div className="stat" data-reveal style={delay(160)}>
-              <strong>01</strong>
-              <span>Hand on design, engineering and delivery</span>
+              <strong>03</strong>
+              <span>Make decisions, trade-offs and next steps explicit</span>
             </div>
           </div>
         </div>
@@ -333,8 +329,8 @@ export default function HomePage() {
                 honest <em>process.</em>
               </h2>
               <p>
-                No theatre, no fifty-slide decks. A clear sequence that keeps
-                the work moving and the decisions visible.
+                Focused collaboration, clear decisions and evidence at every
+                stage — from the first conversation through release.
               </p>
             </div>
 
