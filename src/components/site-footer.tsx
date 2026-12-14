@@ -12,8 +12,8 @@ export default function SiteFooter() {
               <span className="brand-mark">e.</span> Edwin Odhiambo
             </Link>
             <p className="footer-brand-note">
-              Design engineering for businesses that take their craft
-              seriously. Built in Nairobi, shipped worldwide.
+              Full-stack engineering for real-world work. Built in Nairobi,
+              Kenya.
             </p>
           </div>
 
@@ -24,7 +24,7 @@ export default function SiteFooter() {
                 <Link href="/#work">Selected work</Link>
               </li>
               <li>
-                <Link href="/#studio">Studio</Link>
+                <Link href="/#studio">About</Link>
               </li>
               <li>
                 <Link href="/featured">Film</Link>

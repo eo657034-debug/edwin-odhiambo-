@@ -8,7 +8,7 @@ import { siteConfig } from "@/data/portfolio";
 
 const links = [
   { label: "Work", href: "/#work", index: "01" },
-  { label: "Studio", href: "/#studio", index: "02" },
+  { label: "About", href: "/#studio", index: "02" },
   { label: "Film", href: "/featured", index: "03" },
   { label: "Capabilities", href: "/#capabilities", index: "04" },
   { label: "Contact", href: "/#contact", index: "05" },
@@ -57,7 +57,7 @@ export default function Navbar() {
             <span className="brand-mark">e.</span>
             <span className="brand-name">
               Edwin Odhiambo
-              <small>Design engineer · Nairobi</small>
+              <small>Full Stack Developer · Nairobi</small>
             </span>
           </Link>
 
@@ -89,9 +89,10 @@ export default function Navbar() {
         </div>
       </header>
 
-      <div
+      <nav
         className={`mobile-nav${open ? " is-open" : ""}`}
         id="mobile-navigation"
+        aria-label="Mobile"
         aria-hidden={!open}
       >
         {links.map((link) => (
@@ -115,7 +116,7 @@ export default function Navbar() {
           </a>
           <span>Nairobi, Kenya · {siteConfig.availability}</span>
         </div>
-      </div>
+      </nav>
     </>
   );
 }

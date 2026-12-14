@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Film",
   description:
     "A full walkthrough of the Adhis Beauty Inn website and appointment experience, recorded end to end.",
+  alternates: { canonical: "/featured" },
 };
 
 const notes = [

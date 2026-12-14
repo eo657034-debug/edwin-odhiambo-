@@ -20,11 +20,12 @@ const sans = Inter({
   display: "swap",
 });
 
-const title = "Edwin Odhiambo — Design engineer & product builder";
+const title = "Edwin Odhiambo — Full Stack Developer";
 const description =
-  "Independent design engineer in Nairobi building considered websites, booking platforms, and internal systems for real businesses. Selected work includes Flevie's Beauty, Matatu OS, and Adhis Beauty Inn.";
+  "Full Stack Developer in Nairobi, Kenya. Edwin Odhiambo designs and develops maintainable digital systems, web applications and software solutions.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: title,
     template: "%s — Edwin Odhiambo",
@@ -32,11 +33,11 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Edwin Odhiambo",
-    "design engineer Nairobi",
+    "full stack developer Nairobi",
     "Next.js developer Kenya",
-    "product designer",
-    "booking platform",
-    "Flevie's Beauty",
+    "software developer Kenya",
+    "TypeScript",
+    "React",
     "Matatu OS",
   ],
   authors: [{ name: siteConfig.name }],
@@ -48,12 +49,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_KE",
     siteName: siteConfig.name,
+    images: [
+      {
+        url: "/images/edwin-hero.jpg",
+        width: 800,
+        height: 1067,
+        alt: "Edwin Odhiambo, Full Stack Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: ["/images/edwin-hero.jpg"],
   },
+  alternates: { canonical: "/" },
 };
 
 const personSchema = {
@@ -68,11 +79,11 @@ const personSchema = {
     addressLocality: "Nairobi",
     addressCountry: "KE",
   },
-  url: "https://edwinodhiambo.com",
+  url: siteConfig.url,
   sameAs: [siteConfig.socials.github, siteConfig.socials.linkedin],
   knowsAbout: [
+    "Full Stack Development",
     "Product design",
-    "Design engineering",
     "Next.js",
     "TypeScript",
     "PostgreSQL",

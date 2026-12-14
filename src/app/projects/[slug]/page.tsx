@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import ArchitectureDiagram from "@/components/architecture-diagram";
 import VideoFrame from "@/components/video-frame";
 import { projects, siteConfig } from "@/data/portfolio";
 
@@ -15,28 +16,37 @@ function getProject(slug: string) {
 }
 
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  return projects.flatMap(({ slug }) => [
+    { slug },
+    ...(slug === "matatu-os" ? [{ slug: "matatu-monitoring" }] : []),
+  ]);
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project =
+    getProject(slug) ??
+    (slug === "matatu-monitoring" ? getProject("matatu-os") : undefined);
 
   if (!project) return {};
 
   return {
     title: project.title,
     description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project =
+    getProject(slug) ??
+    (slug === "matatu-monitoring" ? getProject("matatu-os") : undefined);
 
   if (!project) notFound();
+  if (slug !== project.slug) permanentRedirect(`/projects/${project.slug}`);
 
   const index = projects.findIndex((item) => item.id === project.id);
   const nextProject = projects[(index + 1) % projects.length];
@@ -47,6 +57,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const sectionNames = [
     project.brief ? "The brief" : null,
     project.approach ? "The approach" : null,
+    project.architecture ? "System view" : null,
     project.highlights?.length ? "The details" : null,
     project.images?.length ? "The build" : null,
     project.video ? "In motion" : null,
@@ -131,7 +142,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 ) : null}
                 {project.tech?.length ? (
                   <div>
-                    <span>Stack</span>
+                    <span>
+                      {project.status === "Concept"
+                        ? "Technology direction"
+                        : "Stack"}
+                    </span>
                     <p>{project.tech.join(", ")}</p>
                   </div>
                 ) : null}
@@ -143,7 +158,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         ? "Live · in production"
                         : project.status === "Concept"
                           ? "Concept · product study"
-                          : "Live · client project"}
+                          : "Live · client project · no public link"}
                     </p>
                   </div>
                 ) : null}
@@ -203,6 +218,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   <h2>Design decisions, made in the open.</h2>
                   <p>{project.approach}</p>
                   <p>{project.description}</p>
+                </div>
+              </section>
+            ) : null}
+
+            {project.architecture ? (
+              <section className="case-section" data-reveal>
+                <p className="case-section-label">
+                  {sectionLabel("System view")}
+                </p>
+                <div className="case-section-body">
+                  <h2>System structure and boundaries.</h2>
+                  <ArchitectureDiagram architecture={project.architecture} />
                 </div>
               </section>
             ) : null}
@@ -299,7 +326,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <div className="case-section-body">
                 <h2>
                   {project.tech?.length
-                    ? "What it is built with."
+                    ? project.status === "Concept"
+                      ? "Proposed technology direction."
+                      : "What it is built with."
                     : "Want to know more about this project?"}
                 </h2>
                 {project.tech?.length ? (
