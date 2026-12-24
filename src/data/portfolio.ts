@@ -10,7 +10,7 @@ export const siteConfig = {
   location: "Nairobi, Kenya",
   availability: "Available for select projects",
   socials: {
-    github: "https://github.com/edwin-odhiambo",
+    github: "https://github.com/eo657034-debug",
     linkedin: "https://linkedin.com/in/edwin-odhiambo-7091013a9",
   },
 };
@@ -198,7 +198,7 @@ export const projects: Project[] = [
       },
     ],
     architecture: {
-      label: "Portfolio-described architecture",
+      label: "High-level architecture",
       layers: [
         "Visitors and studio staff",
         "Next.js public site and protected owner console",
@@ -217,7 +217,6 @@ export const projects: Project[] = [
     indexTitle: "School Management",
     category: "Education · Operations",
     discipline: "Product & platform",
-    status: "Live",
     summary:
       "One workspace for school teams to manage student records, attendance, fee tracking and role-based portals.",
     description:
@@ -250,7 +249,7 @@ export const projects: Project[] = [
       },
     ],
     architecture: {
-      label: "Proposed application domains · implementation unverified",
+      label: "Application areas",
       layers: [
         "Student and class administration",
         "Attendance, fees and payment tracking",
