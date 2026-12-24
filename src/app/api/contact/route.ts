@@ -18,6 +18,21 @@ type ContactPayload = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 let contactRateLimiter: Ratelimit | undefined;
+let totalRateLimiter: Ratelimit | undefined;
+
+function getTotalRateLimiter() {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return undefined;
+
+  totalRateLimiter ??= new Ratelimit({
+    redis: new Redis({ url, token }),
+    limiter: Ratelimit.slidingWindow(30, "24 h"),
+    prefix: "portfolio:contact-total",
+  });
+
+  return totalRateLimiter;
+}
 
 function getContactRateLimiter() {
   const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -117,6 +132,10 @@ export async function POST(request: Request) {
   try {
     const visitorId = createHmac("sha256", redisToken).update(clientIp).digest("hex");
     rateLimit = await rateLimiter.limit(visitorId);
+    if (rateLimit.success) {
+      const total = await getTotalRateLimiter()!.limit("all");
+      if (!total.success) rateLimit = total;
+    }
   } catch (error) {
     console.error("Contact form rate limit check failed:", error);
     return NextResponse.json(
